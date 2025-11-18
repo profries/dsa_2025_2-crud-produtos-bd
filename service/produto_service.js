@@ -1,4 +1,3 @@
-const produtoRepository = require("../repository/produto_repository")
 const produtoRepositoryBd = require("../repository/produto_repository_bd")
 
 async function listar() {
@@ -19,7 +18,7 @@ async function inserir(produto) {
 }
 
 async function buscarPorId(id) {
-    let produto = await produtoRepository.buscarPorId(id);
+    let produto = await produtoRepositoryBd.buscarPorId(id);
     if(produto) {
         return produto;
     }
@@ -28,8 +27,8 @@ async function buscarPorId(id) {
     }
 }
 async function atualizar(id, produto) {
-    if(produto && produto.nome && produto.categoria && produto.preco) {
-        const produtoAtualizado = await produtoRepository.atualizar(id, produto);
+    if(produto && produto.nome && produto.preco) {
+        const produtoAtualizado = await produtoRepositoryBd.atualizar(id, produto);
         if(produtoAtualizado) {
             return produtoAtualizado;
         }        
@@ -43,7 +42,7 @@ async function atualizar(id, produto) {
 }
 
 async function deletar(id) {
-    let produto = await produtoRepository.deletar(id);
+    let produto = await produtoRepositoryBd.deletar(id);
     if(produto) {
         return produto;
     }
